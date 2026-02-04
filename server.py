@@ -13,15 +13,19 @@ import logging
 import random
 import string
 from datetime import datetime
+from dotenv import load_dotenv
+
+# Load environment variables
+load_dotenv()
 
 # Load configuration
-CONFIG_PORT = 6011
+CONFIG_PORT = int(os.environ.get('PORT', 6011))
 CONFIG_HOST = '0.0.0.0'  # Listen on all interfaces
-DEBUG_MODE = False
+DEBUG_MODE = os.environ.get('DEBUG', 'False').lower() == 'true'
 
 # Initialize Flask app
 app = Flask(__name__, static_folder='.')
-app.config['SECRET_KEY'] = 'your-secret-key-change-this'
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'default-dev-key')
 CORS(app)  # Enable CORS for all routes
 
 # Initialize SocketIO for WebSocket support

@@ -68,8 +68,10 @@ This application requires modern browser APIs:
    
    **Option A: Quick Start (Recommended)**
    ```bash
+   ```bash
    ./start.sh
    ```
+   *This automatically sets up the environment and starts the server.*
    
    **Option B: Manual Start**
    ```bash
@@ -77,7 +79,9 @@ This application requires modern browser APIs:
    source venv/bin/activate
    python server.py
    ```
-   *The server runs on port 6011 by default.*
+   python server.py
+   ```
+   *The server runs on port 6011 by default, or the port specified in your `.env` file.*
    
 4. Open the application:
    - **Localhost**: `http://localhost:6011`
@@ -111,6 +115,38 @@ This application requires modern browser APIs:
    - Enter the **Session ID** provided by the broadcaster.
    - Click **"Connect"**.
    - You can now see the data stream and send commands back to the device!
+
+## ⚙️ Configuration
+
+The application uses a `.env` file for configuration.
+
+1.  Copy the example file:
+    ```bash
+    cp .env.example .env
+    ```
+2.  Edit `.env` to set your preferences:
+    ```ini
+    PORT=6011                  # Server port
+    SECRET_KEY=your-secret-key # Flask secret key
+    DEBUG=False                # Enable debug mode
+    ```
+
+## 🚀 Deployment
+
+### Fly.io
+This application is ready for deployment on [Fly.io](https://fly.io).
+
+1.  **Install & Login**: install `flyctl` and login.
+2.  **Launch**:
+    ```bash
+    fly launch
+    ```
+    - Accept the defaults (it will detect Python and `procfile`).
+    - Fly.io will automatically inject the `PORT` environment variable.
+3.  **Deploy**:
+    ```bash
+    fly deploy
+    ```
 
 ## Project Structure
 
